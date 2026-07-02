@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>废物防沉迷</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 12px;
+      font-family: -apple-system, 'Segoe UI', sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 15px; margin: 0; }
+    .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #ccc; border-radius: 20px; transition: .2s;
+    }
+    .slider::before {
+      content: ''; position: absolute; height: 16px; width: 16px;
+      left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: .2s;
+    }
+    .switch input:checked + .slider { background: #4caf50; }
+    .switch input:checked + .slider::before { transform: translateX(16px); }
+    .input-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .input-row input { flex: 1; padding: 4px 8px; font-size: 13px; }
+    .input-row button { padding: 4px 12px; cursor: pointer; font-size: 13px; }
+    .keyword-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; border-bottom: 1px solid #eee; font-size: 13px;
+    }
+    .keyword-item button {
+      cursor: pointer; color: #d32f2f; border: none; background: none;
+      padding: 2px 6px; font-size: 13px;
+    }
+    .empty { color: #999; font-size: 13px; text-align: center; padding: 8px; }
+
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>FocusKeeper</h1>
+    <label class="switch">
+      <input type="checkbox" id="enabledToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="input-row">
+    <input type="text" id="keywordInput" placeholder="输入关键词，回车添加">
+    <button id="addBtn">添加</button>
+  </div>
+  <div id="keywordList"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "FocusKeeper",
+  "version": "1.0",
+  "description": "当标签页 URL 包含指定关键词时自动关闭",
+  "permissions": ["tabs", "storage", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "废物防沉迷",
+    "default_popup": "popup.html"
+  }
+}
